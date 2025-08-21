@@ -25,10 +25,16 @@ impl Deck {
         let mut rng = rng();
         self.cards.shuffle(&mut rng); 
     }
+
+    fn deal(&mut self, num_cards: usize) -> Vec<String> {
+        self.cards.split_off(self.cards.len() - num_cards)
+    }
 }
 
 fn main() {
     let mut deck = Deck::new();
-    deck.shuffle();
-    println!("Here is your deck of cards: {:#?}", deck.cards);
+    //deck.shuffle();
+    let cards = deck.deal(5);
+    println!("Here is your hand: {:#?}", cards);
+    println!("Here is your deck: {:#?}", deck.cards);
 }
